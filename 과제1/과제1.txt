@@ -1,0 +1,159 @@
+function setup() {
+
+  // 1. 캔버스 크기 설정 (600 * 400 픽셀)
+
+  createCanvas(600, 400);
+
+
+
+  // 2. 배경 그리기: 하늘
+
+  background(135, 206, 235); // 밝은 하늘색
+
+
+
+  noStroke(); // 모든 도형의 테두리는 그리지 않습니다.
+
+
+
+  // 3. 땅 부분 (사각형)
+
+  fill(80, 150, 70); // 짙은 초록색
+
+  rect(0, height - 100, width, 100);
+
+
+
+  // 4. 레지던스홀 건물 본체 그리기 (사각형)
+
+  // 건물의 주요 형태
+
+  fill(200, 190, 180); // 밝은 회색 계열 (건물 외벽)
+
+  rect(width / 2 - 80, 50, 160, 300); // 중앙에 길쭉한 사각형
+
+
+
+  // 건물의 입체감을 살짝 표현 (옆면)
+
+  fill(170, 160, 150); // 살짝 어두운 회색
+
+  rect(width / 2 + 80, 70, 40, 280);
+
+
+
+
+
+  // 5. 창문 그리기 (삼각형, 원, 사각형 중 선택하여 반복)
+
+  // 여기서는 사각형과 원을 번갈아 사용해 보겠습니다.
+
+  // 이중 for 반복문을 사용하여 규칙적인 배열을 만듭니다.
+
+  let windowXStart = width / 2 - 60;
+
+  let windowYStart = 80;
+
+  let windowSpacingX = 35;
+
+  let windowSpacingY = 45;
+
+  let windowCountX = 4;
+
+  let windowCountY = 6;
+
+
+
+  for (let col = 0; col < windowCountX; col++) { // 가로 방향 창문
+
+    for (let row = 0; row < windowCountY; row++) { // 세로 방향 창문
+
+      let currentX = windowXStart + col * windowSpacingX;
+
+      let currentY = windowYStart + row * windowSpacingY;
+
+
+
+      // 홀수 열과 짝수 열의 창문 형태를 다르게 하여 변화를 줍니다.
+
+      if (col % 2 == 0) { // 짝수 열은 사각형 창문
+
+        fill(50, 70, 90); // 어두운 푸른색
+
+        rect(currentX, currentY, 20, 30);
+
+      } else { // 홀수 열은 원형 창문
+
+        fill(70, 90, 110); // 살짝 밝은 어두운 푸른색
+
+        ellipse(currentX + 10, currentY + 15, 20, 20); // 원의 중심 맞춤
+
+      }
+
+    }
+
+  }
+
+
+
+  // 6. 건물 지붕/첨탑 부분 (삼각형)
+
+  fill(100, 50, 30); // 갈색
+
+  triangle(width / 2 - 90, 50,      // 왼쪽 아래 꼭짓점
+
+           width / 2 + 90 + 40, 50, // 오른쪽 아래 꼭짓점 (옆면 포함)
+
+           width / 2 + 20, 20);      // 위쪽 꼭짓점 (중앙에서 약간 오른쪽)
+
+
+
+  // 7. 건물 주변의 추상적인 나무 (삼각형과 원)
+
+  // 왼쪽 나무
+
+  fill(50, 120, 60); // 진한 초록색
+
+  triangle(100, height - 100, 150, height - 100, 125, height - 180); // 삼각형 나뭇잎
+
+  fill(100, 70, 50); // 갈색 기둥
+
+  rect(120, height - 100, 10, 50); // 사각형 기둥
+
+
+
+  // 오른쪽 나무
+
+  fill(50, 120, 60); // 진한 초록색
+
+  ellipse(width - 120, height - 150, 80, 80); // 원형 나뭇잎
+
+  fill(100, 70, 50); // 갈색 기둥
+
+  rect(width - 125, height - 100, 10, 50); // 사각형 기둥
+
+}
+
+
+
+function draw() {
+
+  // 정적인 이미지이므로 한 번만 실행되도록 noLoop()를 호출합니다.
+
+  noLoop();
+
+}
+
+
+
+// 이미지를 PNG 파일로 저장하려면 아래 코드를 추가하고 실행 후 's' 키를 누르세요.
+
+// function keyPressed() {
+
+//   if (key === 's') {
+
+//     saveCanvas('SoongsilResidenceHall_Abstract', 'png');
+
+//   }
+
+// }

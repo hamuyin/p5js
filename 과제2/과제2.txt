@@ -1,0 +1,167 @@
+function setup() {
+
+  createCanvas(600, 400);
+
+  colorMode(HSB, 360, 100, 100, 100);
+
+  noLoop();
+
+}
+
+
+
+function draw() {
+
+  background(0, 0, 100); // 흰색 배경
+
+
+
+  // --- 몸과 옷 (rect() 사용) ---
+
+  noStroke();
+
+  fill(220, 50, 85); // 옷 색상 (파란색)
+
+  
+
+  // rect() 함수로 몸통 그리기
+
+  rectMode(CENTER); // 사각형을 중앙 기준으로 그리도록 설정
+
+  rect(width / 2, 350, 200, 150); // 몸통 사각형
+
+  
+
+  // rect() 함수로 목 그리기
+
+  fill(35, 15, 95); // 피부색
+
+  rect(width / 2, 280, 40, 40); // 목 사각형
+
+
+
+
+
+  // --- 얼굴 (ellipse() 사용) ---
+
+  stroke(0, 0, 20);
+
+  strokeWeight(2);
+
+  fill(35, 15, 95); // 피부색
+
+  ellipse(width / 2, 220, 230, 260); // 얼굴형
+
+
+
+  // --- 얼굴 요소 ---
+
+  // 홍조 (ellipse() 사용)
+
+  noStroke();
+
+  fill(0, 30, 95, 50);
+
+  ellipse(width / 2 - 60, 250, 35, 25);
+
+  ellipse(width / 2 + 60, 250, 35, 25);
+
+
+
+  // 눈 (ellipse() 사용)
+
+  stroke(0, 0, 20);
+
+  strokeWeight(1);
+
+  fill(0, 0, 10);
+
+  ellipse(width / 2 - 50, 210, 45, 45);
+
+  ellipse(width / 2 + 50, 210, 45, 45);
+
+
+
+  // 눈 반짝임 (ellipse() 사용)
+
+  noStroke();
+
+  fill(0, 0, 100);
+
+  ellipse(width / 2 - 55, 205, 15, 15);
+
+  ellipse(width / 2 + 45, 205, 15, 15);
+
+  
+
+  // 눈썹 (line() 사용)
+
+  stroke(0, 0, 15); // 눈썹 색
+
+  strokeWeight(5); // 눈썹 굵기
+
+  line(width / 2 - 75, 180, width / 2 - 25, 185); // 왼쪽 눈썹
+
+  line(width / 2 + 25, 185, width / 2 + 75, 180); // 오른쪽 눈썹
+
+  
+
+  // 눈 옆의 점
+
+  noStroke();
+
+  fill(0, 0, 15);
+
+  circle(width / 2 + 85, 220, 5);
+
+
+
+  // 입
+
+  noFill();
+
+  stroke(0, 0, 20);
+
+  strokeWeight(2);
+
+  arc(width / 2, 270, 50, 30, 0.1 * PI, 0.9 * PI);
+
+
+
+  // --- 머리카락 (기존 형태 유지) ---
+
+  noStroke();
+
+  fill(0, 0, 0);
+
+  
+
+  // 하나의 부드러운 곡선으로 머리 전체를 표현
+
+  beginShape();
+
+       // 왼쪽 끝
+
+    vertex(200, 180); 
+
+    // 머리 윗부분의 큰 곡선
+
+    bezierVertex(100, 50, 500, 50, 400, 180);
+
+    // 앞머리의 부드러운 라인
+
+    quadraticVertex(width/2, 180, 120, 180);
+
+  endShape(CLOSE);
+
+ }
+
+function keyPressed() {
+
+  if (key === '1') {
+
+    save('caricature_final_fit.png');
+
+  }
+
+}  

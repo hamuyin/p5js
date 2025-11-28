@@ -1,0 +1,108 @@
+function setup() {
+  // 캔버스 크기 설정
+  createCanvas(600, 400);
+  pixelDensity(1); 
+  
+  // GIF 저장 기능
+  saveGif('My_Art_Ani', 10); 
+}
+
+function draw() {
+  // 색상 변화 lerpColor와 sin()을 사용하여 낮과 밤 배경 전환
+  // frameCount를 이용해 시간을 흐르게 하기
+  let time = frameCount * 0.02; 
+  
+  // 낮: 하늘색, 밤: 짙은 남색
+  let dayColor = color(135, 206, 235);
+  let nightColor = color(20, 24, 82);
+  
+  let colorAmt = map(sin(time), -1, 1, 0, 1);
+  let skyColor = lerpColor(dayColor, nightColor, colorAmt);
+  
+  background(skyColor); 
+  noStroke();
+
+  // 하늘에 떠 있는 해, 달 
+  // sin, cos를 사용하여 원형 궤도로 움직임
+  let orbX = width / 2 + cos(time + PI/2) * 250; 
+  let orbY = height + sin(time + PI/2) * 250;
+  
+  if (colorAmt < 0.5) fill(255, 220, 0); // 낮에는 노란 해
+  else fill(240, 240, 255); // 밤에는 흰 달
+  ellipse(orbX, orbY, 60, 60);
+
+
+  // 땅
+  fill(80, 150, 70);
+  rect(0, height - 100, width, 100);
+
+
+  // 레지던스홀 건물 본체
+  fill(200, 190, 180);
+  rect(width / 2 - 80, 50, 160, 300);
+  fill(170, 160, 150); // 옆면
+  rect(width / 2 + 80, 70, 40, 280);
+
+
+  // 창문
+  let windowXStart = width / 2 - 60;
+  let windowYStart = 80;
+  let windowSpacingX = 35;
+  let windowSpacingY = 45;
+  let windowCountX = 4;
+  let windowCountY = 6;
+
+  for (let col = 0; col < windowCountX; col++) {
+    for (let row = 0; row < windowCountY; row++) {
+      let currentX = windowXStart + col * windowSpacingX;
+      let currentY = windowYStart + row * windowSpacingY;
+
+      // 색상 변화
+      // 밤(colorAmt가 높을 때)이 되면 창문에 불이 랜덤하게 켜지는 효과
+      let lightFlicker = sin(frameCount * 0.1 + col + row); 
+      
+      if (colorAmt > 0.6 && lightFlicker > 0) {
+        fill(255, 255, 100); // 불 켜진 창문 (노란색)
+      } else {
+        if (col % 2 == 0) fill(50, 70, 90); 
+        else fill(70, 90, 110);
+      }
+
+      if (col % 2 == 0) {
+        rect(currentX, currentY, 20, 30);
+      } else {
+        ellipse(currentX + 10, currentY + 15, 20, 20);
+      }
+    }
+  }
+
+
+  // 건물 지붕
+  fill(100, 50, 30);
+  triangle(width / 2 - 90, 50, width / 2 + 130, 50, width / 2 + 20, 20);
+
+
+  // 7. 나무들 크기 변화, 움직임
+  
+  // 왼쪽 나무: 크기 변화 위아래로 크기가 변함
+  // map과 sin을 사용하여 높이값 조절
+  let treeGrow = map(sin(frameCount * 0.05), -1, 1, 0, 20); 
+  
+  fill(50, 120, 60);
+  // 위쪽 꼭짓점의 Y좌표(height - 180)에 treeGrow를 더하고 빼서 크기 변화
+  triangle(100, height - 100, 150, height - 100, 125, height - 180 - treeGrow); 
+  
+  fill(100, 70, 50);
+  rect(120, height - 100, 10, 50);
+
+
+  // 오른쪽 나무: 바람에 흔들리듯 좌우로 움직임
+  // cos를 사용하여 X좌표 조절
+  let treeSway = cos(frameCount * 0.05) * 5;
+  
+  fill(50, 120, 60);
+  ellipse(width - 120 + treeSway, height - 150, 80, 80); 
+  
+  fill(100, 70, 50);
+  rect(width - 125, height - 100, 10, 50);
+}
